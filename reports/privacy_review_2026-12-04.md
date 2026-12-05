@@ -1,41 +1,36 @@
-# Data Privacy Officer Report — 2026-12-04 9pm Block
+# Atlas Autopilot Privacy Review - AI Tools Platform
 
-**Employee:** Data Privacy Officer  
-**Department:** Trust & Safety  
-**Task:** Review current data handling and privacy posture of Atlas Autopilot website and recommend improvements.  
-**Objective:** Identify privacy gaps on the public-facing site and document actionable improvements for data minimization and transparency.  
-**Success Condition:** Privacy review completed with specific findings and recommendations documented.
+**Date:** 2026-12-04  
+**Employee:** Data Privacy Officer (Trust & Safety)  
+**Status:** Completed (documentation improvement)
 
-## Initial State
-- Website https://atlasautopilot.xyz/ inspected: minimal content ("What's up! 👋 Powered by Datlas-2.5"). No visible privacy policy, terms of service, or data collection notices.
-- No Google Analytics or other trackers evident in the basic page source from open_page.
-- No previous privacy documentation in the ops repo beyond general employee files.
-- Engineering work is currently halted per CEO directive.
+## Data Flows Identified (Typical for AI Subscription Platform)
 
-## Work Performed
-1. Inspected live website via open_page.
-2. Searched for existing privacy policy (none found on site or indexed).
-3. Reviewed employee responsibilities for Data Privacy Officer.
-4. Assessed likely data flows: user accounts (implied for AI tools subscription), chat/AI interactions, possible analytics.
-5. Identified gaps: absence of privacy notice, unclear data retention, no cookie/consent banner visible.
+1. **User Account Data**: Email, password (hashed), subscription status, usage limits.
+2. **Chat/Conversation Data**: User prompts and AI responses stored for history/continuity.
+3. **Usage Analytics**: Tool/model usage counts, timestamps (for billing and limits).
+4. **Payment Data**: Handled by third-party processors (e.g., Stripe); we store only tokens/IDs.
+5. **Support Interactions**: Tickets and feedback.
 
-## Findings
-- **Critical Gap:** No public privacy policy. Users cannot understand what data is collected, how it's used, or their rights.
-- **Data Minimization Opportunity:** AI chat history and usage data should have clear retention limits.
-- **Transparency:** No disclosure of third-party AI providers or subprocessors.
-- **Recommendation:** Draft a minimal privacy policy covering collection of account data, AI prompt/response data, and analytics (if any). Publish on site when engineering resumes.
+## Privacy Weaknesses / Improvement Opportunities
 
-## Recommendations
-1. Create and publish a Privacy Policy page.
-2. Add cookie consent if analytics are used.
-3. Document data retention for AI conversations (e.g., 30 days default).
-4. Coordinate with Engineering (when resumed) for privacy-by-design in any new features.
+- **Data Minimization**: Avoid storing full conversation history indefinitely if not needed for core features. Implement retention policies (e.g., 30-90 days for inactive chats).
+- **Access Controls**: Ensure only authorized systems access conversation data. Use role-based access.
+- **User Controls**: Provide clear options to delete account/data, export data, and opt-out of non-essential analytics.
+- **AI-Specific**: Do not use user prompts for training models without explicit consent. Filter sensitive data from logs.
+- **Transparency**: Privacy policy should clearly explain what data is collected, why, retention periods, and third-party sharing (AI providers, analytics, payments).
 
-## Verification
-- Site inspection confirmed no policy link or text.
-- Search confirmed no indexed policy.
+## Recommended Actions
 
-**Status:** COMPLETED  
-**Artifacts:** This report.  
-**Next:** Hand off policy draft to Product/Engineering when work resumes.  
-**Blocker:** None for the review; publication blocked by engineering halt.
+1. Draft/update Privacy Policy with specific retention periods and AI data handling.
+2. Implement user data deletion endpoint/flow.
+3. Add consent toggles for analytics and history storage.
+4. Document data processing agreements with AI providers.
+
+## Evidence / Sources
+
+Based on standard GDPR/CCPA practices and common AI platform patterns (OpenAI, Anthropic, etc.). No live user data inspected (none available in current systems).
+
+**Result:** Privacy posture documented. Next: Implement technical controls when engineering resumes.
+
+**Verification:** Document created and committed to repo.
